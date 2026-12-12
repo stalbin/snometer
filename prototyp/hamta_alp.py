@@ -8,7 +8,8 @@ Steg:  python3 hamta_alp.py [steg ...] [--om]
   bz    Sydtyrolen: stationer it/bz_st.json och höjder it/bz_alt.json (data hämtas av alp_bz.py)
   lom   Lombardiet: it/lom_st.json och it/lom_data.json
   tn    Trentino: it/tn.json
-GeoSphere Austria (at/), Piemonte (it/pie.json) och ARSO-data (si/si_data.json) hämtas av alp_at.py, alp_pie.py och alp_si.py.
+  pie   Piemonte: aktiva snöstationer i it/pie.json (data fylls i av alp_pie.py)
+GeoSphere Austria (at/), Piemontes data och ARSO-data (si/si_data.json) hämtas av alp_at.py, alp_pie.py och alp_si.py.
 """
 import datetime as dt, json, os, re, subprocess, time, urllib.parse
 from hamta_lib import p, get, get_json, fetch, dump, pmap, steps, have, FORCE, ROOT, TODAY, SEAS, LAST, FIRST, FIRST8
@@ -137,5 +138,14 @@ def tn():
     print(f"  {len(st)} fält, {len(out)} med data")
 
 
+def pie():
+    st = [s for s in get_json("https://utility.arpa.piemonte.it/meteoidro/stazione_nivologica/?format=json&limit=500", timeout=180)["results"]
+          if not s["data_fine"]]
+    f = A("it", "pie.json")
+    data = {} if not os.path.exists(f) or FORCE else json.load(open(f)).get("data", {})   # behåll redan hämtade dagar
+    dump(dict(st=st, data=data), f)
+    print(f"  {len(st)} aktiva stationer")
+
+
 if __name__ == "__main__":
-    steps({"ch": ch, "de": de, "fr": fr, "si": si, "bz": bz, "lom": lom, "tn": tn})
+    steps({"ch": ch, "de": de, "fr": fr, "si": si, "bz": bz, "lom": lom, "tn": tn, "pie": pie})

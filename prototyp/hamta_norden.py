@@ -8,12 +8,12 @@ Steg (kör alla, eller ange några):  python3 hamta_norden.py [steg ...] [--om]
   fi_kommuner finska kommuner med svenska namn från Wikidata (fi_kommuner.json), för names_fi.py
   syd         Isaberg och Ulricehamn (ski_se_south.json). Kräver result.json och csv/ från fetch.py och calc.py,
               så det steget hoppas över tills de finns.
-Mapparna fmi/, nve/ och csv/ skapas, eftersom fmi.py, nve*.py och fetch.py skriver sin cache där.
+Mapparna fmi/, nve/, csv/, nve_ski/ och nve_ski_se/ skapas, eftersom fmi.py, nve*.py, fetch.py, ski.py och ski_se.py skriver sin cache där.
 """
 import datetime as dt, json, math, os
 from hamta_lib import p, get, overpass, sparql, dump, fetch, steps, have, ROOT, SEAS, FIRST, END
 
-for d in ("fmi", "nve", "csv"):
+for d in ("fmi", "nve", "csv", "nve_ski", "nve_ski_se"):
     os.makedirs(os.path.join(ROOT, d), exist_ok=True)
 
 
