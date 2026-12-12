@@ -1,0 +1,27 @@
+"""Ritar Snometers ikon (snökäpp, 8° lutning) som SVG-filer. Kör: python3 rita.py && bash exportera.sh
+Rotationen räknas ut till färdiga koordinater, så att alla SVG-renderare ger samma bild."""
+import math
+BG, RED, W = "#1f6fb2", "#e4572e", "#ffffff"
+A = math.radians(8); CX, CY = 512, 850            # käppen lutar 8° kring snöytan
+def rot(x, y):
+    dx, dy = x - CX, y - CY
+    return CX + dx*math.cos(A) - dy*math.sin(A), CY + dx*math.sin(A) + dy*math.cos(A)
+def quad(x0, y0, x1, y1, fill):
+    pts = " ".join(f"{a:.1f},{b:.1f}" for a, b in (rot(x0, y0), rot(x1, y0), rot(x1, y1), rot(x0, y1)))
+    return f'<polygon points="{pts}" fill="{fill}"/>'
+def pole(white=W, red=RED):
+    s = [quad(478, 300, 546, 1000, white)] if white else []
+    s += [quad(478, y, 546, y + 68, red) for y in range(300, 1000, 136)]
+    return "".join(s)
+def flakes(c=W):
+    return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in [(188, 188, 26), (819, 137, 21), (768, 375, 17), (256, 427, 17)])
+svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>\n'
+SNOW = '<path d="M0,940 Q512,760 1024,910 L1024,1024 L0,1024 Z" fill="{c}"/>'
+# Android adaptiv ikon: motivet skalas till 2/3 kring mitten (säker zon), snön går ut till kanterna
+K = 2/3; T = 512*(1 - K)
+FGSNOW = '<path d="M0,810 Q512,677 1024,790 L1024,1024 L0,1024 Z" fill="{c}"/>'
+inner = lambda body: f'<g transform="matrix({K:.4f},0,0,{K:.4f},{T:.1f},{T:.1f})">{body}</g>'
+open("snometer.svg", "w").write(svg(f'<rect width="1024" height="1024" fill="{BG}"/>' + pole() + flakes() + SNOW.format(c=W)))
+open("android_forgrund.svg", "w").write(svg(inner(pole() + flakes()) + FGSNOW.format(c=W)))
+open("android_bakgrund.svg", "w").write(svg(f'<rect width="1024" height="1024" fill="{BG}"/>'))
+open("android_monokrom.svg", "w").write(svg(inner(pole(white=None, red="#000") + flakes("#000")) + FGSNOW.format(c="#000")))
