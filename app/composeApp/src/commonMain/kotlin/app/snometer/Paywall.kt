@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -35,19 +36,32 @@ fun buyText(r: Buy?, L: Lang): String = when (r) {
 
 private fun buyLabel(price: String?, L: Lang) = if (price != null) F(L.s("buyP"), "p" to price) else L.s("buy")
 
-/** Visas i stället för listan när provperioden är slut och köpet inte är gjort. */
+/** Visas i stället för listan när provperioden är slut och köpet inte är gjort,
+ *  eller (iOS) innan provperioden har startats med gratisköpet. */
 @Composable
-fun Paywall(L: Lang, app: String, price: String?, result: Buy?, onBuy: () -> Unit, onRestore: () -> Unit) {
+fun Paywall(L: Lang, app: String, price: String?, result: Buy?, trialOffer: Boolean, onTrial: () -> Unit, onBuy: () -> Unit, onRestore: () -> Unit) {
     val pal = LocalPal.current
     Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
         Surface(shape = RoundedCornerShape(12.dp), color = pal.surface, border = BorderStroke(1.dp, pal.line), modifier = Modifier.widthIn(max = 460.dp)) {
             Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Flakes(Modifier.fillMaxWidth().height(56.dp))
                 Text(app, fontSize = 30.sp, fontWeight = FontWeight.Bold, color = pal.ink)
-                Text(L.s("payTitle"), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = pal.ink, textAlign = TextAlign.Center)
+                Text(L.s(if (trialOffer) "trialTitle" else "payTitle"), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = pal.ink, textAlign = TextAlign.Center)
+                if (trialOffer) Text(L.s("trialText"), fontSize = 15.sp, color = pal.ink, textAlign = TextAlign.Center)
                 Text(L.s("payText"), fontSize = 15.sp, color = pal.ink, textAlign = TextAlign.Center)
-                Button(onClick = onBuy, colors = ButtonDefaults.buttonColors(containerColor = pal.accent, contentColor = pal.surface),
-                    modifier = Modifier.fillMaxWidth()) { Text(buyLabel(price, L), fontSize = 16.sp, fontWeight = FontWeight.SemiBold) }
+                val primary = ButtonDefaults.buttonColors(containerColor = pal.accent, contentColor = pal.surface)
+                if (trialOffer) {
+                    Button(onClick = onTrial, colors = primary, modifier = Modifier.fillMaxWidth()) {
+                        Text(L.s("trialBtn"), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    OutlinedButton(onClick = onBuy, border = BorderStroke(1.dp, pal.accent), modifier = Modifier.fillMaxWidth()) {
+                        Text(buyLabel(price, L), fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = pal.accent)
+                    }
+                } else {
+                    Button(onClick = onBuy, colors = primary, modifier = Modifier.fillMaxWidth()) {
+                        Text(buyLabel(price, L), fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                }
                 TextButton(onClick = onRestore) { Text(L.s("restore"), color = pal.accent) }
                 val msg = buyText(result, L)
                 if (msg.isNotEmpty()) Text(msg, fontSize = 14.sp, color = pal.muted, textAlign = TextAlign.Center)

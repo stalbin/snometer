@@ -24,10 +24,17 @@ fun trialDaysLeft(first: Long, now: Long): Int {
     return if (left <= 0) 0 else ceil(left / DAY_MS.toDouble()).toInt().coerceAtMost(TRIAL_DAYS)
 }
 
-/** Butikens köp: Google Play Billing på Android, StoreKit på iOS (kommer senare). */
+const val PREF_TRIAL_STORE = "snometer-trial-store"
+
+/** Vad butiken vet: om appen är köpt, priset, och (iOS) när gratisköpet "3-day Trial" gjordes. */
+class StoreState(val owned: Boolean, val price: String?, val trialStart: Long?)
+
+/** Butikens köp: Google Play Billing på Android, StoreKit 2 på iOS. */
 expect object Billing {
-    /** Kopplar upp mot butiken. onState(köpt, pris) anropas när svaret kommer; utan nät eller butik kan det utebli. */
-    fun start(onState: (Boolean, String?) -> Unit)
-    /** Öppnar butikens köpruta. */
-    fun buy(onResult: (Buy) -> Unit)
+    /** true på iOS: App Store kräver att en provperiod startas med ett gratisköp ("trial3", namn "3-day Trial"). */
+    val trialIsPurchase: Boolean
+    /** Kopplar upp mot butiken. onState anropas när svaret kommer; utan nät eller butik kan det utebli. */
+    fun start(onState: (StoreState) -> Unit)
+    /** Öppnar butikens köpruta för helköpet, eller för gratisköpet som startar provperioden. */
+    fun buy(trial: Boolean, onResult: (Buy) -> Unit)
 }

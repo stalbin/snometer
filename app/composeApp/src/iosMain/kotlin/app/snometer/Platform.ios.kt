@@ -34,6 +34,6 @@ actual object Platform {
     actual fun languages(): List<String> = NSLocale.preferredLanguages.map { it as String }
 
     actual fun now(): Long = (NSDate().timeIntervalSince1970 * 1000).toLong()
-    // StoreKit är inte inkopplat än, så iOS-bygget har ingen betalvägg
-    actual val paywall: Boolean = false
+    // TestFlight-testare köper i Apples sandlåda utan kostnad, så iOS behöver inget testbygge utan betalvägg
+    actual val paywall: Boolean = true
 }

@@ -49,13 +49,18 @@ fun App() {
     var price by remember { mutableStateOf<String?>(null) }
     var result by remember { mutableStateOf<Buy?>(null) }
     var now by remember { mutableStateOf(Platform.now()) }
-    val first = remember { trialStart(Platform.now()) }
-    val onState: (Boolean, String?) -> Unit = { o, p ->
-        owned = o
-        if (p != null) price = p
-        Platform.setPref(PREF_OWNED, if (o) "1" else "0")
+    // Android: provperioden räknas från första starten. iOS: från gratisköpet "3-day Trial".
+    val localFirst = remember { if (Billing.trialIsPurchase) null else trialStart(Platform.now()) }
+    var storeFirst by remember { mutableStateOf(Platform.getPref(PREF_TRIAL_STORE)?.toLongOrNull()) }
+    val first = localFirst ?: storeFirst
+    val onState: (StoreState) -> Unit = { st ->
+        owned = st.owned
+        if (st.price != null) price = st.price
+        Platform.setPref(PREF_OWNED, if (st.owned) "1" else "0")
+        st.trialStart?.let { storeFirst = it; Platform.setPref(PREF_TRIAL_STORE, it.toString()) }
     }
-    val buy: () -> Unit = { result = null; Billing.buy { result = it } }
+    val buy: () -> Unit = { result = null; Billing.buy(false) { result = it } }
+    val startTrial: () -> Unit = { result = null; Billing.buy(true) { if (it != Buy.OK) result = it } }
     LaunchedEffect(Unit) {
         if (!Platform.paywall) return@LaunchedEffect
         Billing.start(onState)
@@ -85,16 +90,16 @@ fun App() {
         Box(Modifier.fillMaxSize().background(pal.bg).windowInsetsPadding(WindowInsets.safeDrawing)) {
             val l = langs
             if (l != null) {
-                val left = trialDaysLeft(first, now)
-                if (Platform.paywall && !owned && left == 0) {
-                    Paywall(l[code], l.app, price, result, onBuy = buy,
+                val left = first?.let { trialDaysLeft(it, now) }
+                if (Platform.paywall && !owned && (left == null || left == 0)) {
+                    Paywall(l[code], l.app, price, result, trialOffer = first == null, onTrial = startTrial, onBuy = buy,
                         onRestore = { result = null; Billing.start(onState) })
                 } else {
                     MainScreen(
                         langs = l, code = code,
                         onLang = { code = it; Platform.setPref(PREF_LANG, it) },
                         loaded = loaded, failed = failed,
-                        banner = if (Platform.paywall && !owned) { L -> TrialBanner(L, left, price, result, buy) } else null,
+                        banner = if (Platform.paywall && !owned && left != null) { L -> TrialBanner(L, left, price, result, buy) } else null,
                     )
                 }
             }
