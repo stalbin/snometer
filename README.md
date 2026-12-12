@@ -36,13 +36,11 @@ Indata som tidigare hämtades med engångskommandon har nu egna skript i `protot
 
 Övriga källor hämtas av beräkningsskripten själva: SMHI, FMI, NVE, GeoSphere, ARSO-data, Sydtyrolen-data, Piemonte, ERA5-Land, ČHMÚ i dag och AEMET.
 
-**Provkört 2026-12-12:** `hamta_ee`, `hamta_norden` (`fmi_st`, `kommuner`, `fi_kommuner`), `hamta_alp` (`si`, `bz`) och `hamta_karp` (`shmu`, `osm`). Dessutom `hamta_pyr` (`osm`).
-De tunga stegen är inte körda än, med tanke på datorns minne: `de`, `fr`, `ch`, `lom`, `tn`, `imgw`, `chmi`, `mf` och `cat`.
+**Hela kedjan har körts 2026-12-12** mot färsk data, med alla hämtare. Den gav 1 414 orter, varav 1 195 med dagens värde. Den körs varje natt med arbetsflödet *Nattlig data*, som publicerar `data.json` i [snometer-data](https://github.com/stalbin/snometer-data).
 
 Hela kedjan körs med `bash prototyp/kor_kedjan.sh [norden alp karp kauk pyr ee export]`, och loggen hamnar i `prototyp/logg/`. Hämtad data hamnar bredvid skripten i `prototyp/` och versionshanteras inte (se `.gitignore`).
 
-### Prototypen är inte körbar i sin helhet än
-- **Skripten är återskapade ur sessionsloggen** och syntaxkontrollerade, men beräkningsskripten är inte körda efter återskapandet.
+### Kvar att göra i prototypen
 - **Cachefilerna för NVE och FMI** måste bli datummedvetna eller fyllas på dag för dag.
 - **SHMÚ** har bara dagsdata för ungefär de senaste 21 månaderna, och bara 28 av 102 stationer har koordinater. Därför är Slovakien märkt osäkert.
 
@@ -50,6 +48,6 @@ Hela kedjan körs med `bash prototyp/kor_kedjan.sh [norden alp karp kauk pyr ee 
 SMHI, FMI, NVE (seNorge-modellen), MeteoSchweiz OGD, GeoSphere Austria, DWD, Météo-France, ARPA Lombardia, Open Data Hub Sydtyrolen, Meteotrentino, ARPA Piemonte, ARSO, Meteocat, IMGW, ČHMÚ, SHMÚ, NOAA GHCN och ERA5-Land (via Open-Meteo, kräver betalplan vid kommersiellt bruk). AEMET ger dagens snödjup för spanska Pyrenéerna. Nyckeln ligger i `~/.config/aemet-key.env` och ska aldrig in i repot.
 
 ## Nästa steg
-1. Kör hela kedjan en gång mot färsk data: hämtare, beräkning och export.
-2. Ett nattligt arbetsflöde som skriver JSON till ett datarepo (`snometer-data`).
+1. Appen i Compose Multiplatform (`app/`, paket `app.snometer`): läsa `data.json` och visa orterna som i skissen.
+2. iOS-delen, med bygge i GitHub Actions på macOS och TestFlight.
 3. Androidappen efter skissen, med release i Play via GitHub Actions (signerad .aab, som i kyrkokonserterna).
