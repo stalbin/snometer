@@ -265,6 +265,7 @@ private fun Welcome(langs: Langs, L: Lang, onClose: () -> Unit) {
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(L.W("p1"), color = pal.ink)
+                Text(F(L.W("areas"), "list" to L.s("areasList")), color = pal.ink)
                 val p2 = L.W("p2")
                 val i = p2.indexOf("{rm}")
                 Text(buildAnnotatedString {

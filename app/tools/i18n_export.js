@@ -23,6 +23,7 @@ for (const [k, L] of Object.entries(LANGS)) {
   const big = new Intl.NumberFormat(loc).format(1234567);
   o.nfSep = big.replace(/[0-9]/g, "").charAt(0);
   o.nf4 = /[^0-9]/.test(new Intl.NumberFormat(loc).format(1414)) ? "1" : "0";
+  o.areasList = new Intl.ListFormat(loc, { type: "conjunction" }).format(Object.entries(L.G).filter(([g]) => g !== "Baltikum").map(([, v]) => v));
   delete o.df;
   out.langs[k] = o;
 }

@@ -26,7 +26,7 @@ import org.jetbrains.compose.resources.ExperimentalResourceApi
 const val DATA_URL = "https://raw.githubusercontent.com/stalbin/snometer-data/main/data.json"
 const val PREF_LANG = "snodjup-lang"
 const val PREF_WELCOME = "snodjup-welcome"
-const val WELCOME_VERSION = "5"
+const val WELCOME_VERSION = "6"
 
 @OptIn(ExperimentalResourceApi::class)
 private suspend fun loadLangs(): Langs =

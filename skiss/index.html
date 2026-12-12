@@ -126,7 +126,7 @@ th{color:var(--muted);font-weight:600;font-size:.75rem}
   <button class="morebtn" id="more" hidden></button>
   <p class="foot" id="foot"></p>
 </div>
-<dialog id="welcome" aria-labelledby="w-h"><h2 id="w-h"></h2><p id="w-p1"></p><p id="w-p2"></p><p id="w-ai" class="w-ai"></p><form method="dialog"><button class="ok" id="w-ok" value="ok"></button></form></dialog>
+<dialog id="welcome" aria-labelledby="w-h"><h2 id="w-h"></h2><p id="w-p1"></p><p id="w-ar"></p><p id="w-p2"></p><p id="w-ai" class="w-ai"></p><form method="dialog"><button class="ok" id="w-ok" value="ok"></button></form></dialog>
 
 <script src="i18n.js" charset="utf-8"></script>
 <script>
@@ -269,8 +269,9 @@ $("grp").addEventListener("change",()=>{fillC($("cty").value);shown=40;render()}
 $("more").onclick=()=>{shown+=40;render()};
 
 /* ---- välkomstruta: visas första gången och när WV höjs (ny text) ---- */
-const WV="5";
+const WV="6";
 function welcomeText(){const t=L(),w=t.W;$("w-h").textContent=w.h;$("w-p1").textContent=w.p1;
+  $("w-ar").textContent=F(w.areas||"",{list:new Intl.ListFormat(loc(),{type:"conjunction"}).format(Object.entries(t.G).filter(([k])=>k!=="Baltikum").map(([,v])=>v))});
   $("w-p2").innerHTML=esc(w.p2).replace("{rm}",`<b>${esc(t.readmore)}</b>`);$("w-ai").textContent=w.ai||"";$("w-ai").hidden=!w.ai;$("w-ok").textContent=w.ok;$("info").setAttribute("aria-label",w.info);$("info").title=w.info}
 function showWelcome(){welcomeText();const d=$("welcome");if(d.showModal&&!d.open)d.showModal()}
 $("welcome").addEventListener("close",()=>{try{localStorage.setItem("snodjup-welcome",WV)}catch(e){}});
