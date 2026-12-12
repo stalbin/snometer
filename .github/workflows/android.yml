@@ -10,6 +10,12 @@ on:
       - "app/**"
       - ".github/workflows/android.yml"
   workflow_dispatch:
+    inputs:
+      paywall:
+        description: "Betalvägg (off = testbygge utan provperiod och köp, t.ex. för testarna)"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
 
 concurrency:
   group: android-${{ github.ref }}
@@ -47,6 +53,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           # Play kräver ett nytt versionsnummer för varje uppladdning
           VERSION_CODE: ${{ github.run_number }}
+          PAYWALL: ${{ inputs.paywall || 'on' }}
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :composeApp:bundleRelease :composeApp:assembleRelease

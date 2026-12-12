@@ -10,6 +10,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         Platform.init(this)
+        Billing.attach(this)
         setContent { App() }
     }
 }

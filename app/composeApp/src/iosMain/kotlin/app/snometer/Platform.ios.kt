@@ -3,6 +3,8 @@ package app.snometer
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSCachesDirectory
+import platform.Foundation.NSDate
+import platform.Foundation.timeIntervalSince1970
 import platform.Foundation.NSLocale
 import platform.Foundation.NSSearchPathForDirectoriesInDomains
 import platform.Foundation.NSString
@@ -30,4 +32,8 @@ actual object Platform {
     }
 
     actual fun languages(): List<String> = NSLocale.preferredLanguages.map { it as String }
+
+    actual fun now(): Long = (NSDate().timeIntervalSince1970 * 1000).toLong()
+    // StoreKit är inte inkopplat än, så iOS-bygget har ingen betalvägg
+    actual val paywall: Boolean = false
 }

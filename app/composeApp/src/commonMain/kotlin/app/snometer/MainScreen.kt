@@ -58,7 +58,7 @@ import androidx.compose.ui.unit.sp
 const val PAGE = 40
 
 @Composable
-fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loaded?, failed: Boolean) {
+fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loaded?, failed: Boolean, banner: (@Composable (Lang) -> Unit)? = null) {
     val L = langs[code]
     val pal = LocalPal.current
     var filter by remember { mutableStateOf(Filter()) }
@@ -76,6 +76,7 @@ fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loa
 
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item { Header(langs, L, onInfo = { welcome = true }, onLang = onLang) }
+        if (banner != null) item { banner(L) }
         item {
             Panel(L, loaded, filter, ::update, a, dateB,
                 onA = { dateA = it; shown = PAGE }, onB = { dateB = it; shown = PAGE })

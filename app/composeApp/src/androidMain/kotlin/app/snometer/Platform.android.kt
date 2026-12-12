@@ -5,7 +5,8 @@ import android.os.LocaleList
 import java.io.File
 
 actual object Platform {
-    private lateinit var ctx: Context
+    lateinit var ctx: Context
+        private set
     fun init(context: Context) { ctx = context.applicationContext }
 
     private val prefs get() = ctx.getSharedPreferences("snometer", Context.MODE_PRIVATE)
@@ -26,4 +27,7 @@ actual object Platform {
         val l = LocaleList.getDefault()
         return List(l.size()) { l[it].toLanguageTag() }
     }
+
+    actual fun now(): Long = System.currentTimeMillis()
+    actual val paywall: Boolean get() = BuildConfig.PAYWALL
 }

@@ -32,6 +32,7 @@ kotlin {
         androidMain.dependencies {
             implementation("androidx.activity:activity-compose:1.10.1")
             implementation("io.ktor:ktor-client-okhttp:3.2.3")
+            implementation("com.android.billingclient:billing:8.0.0")
         }
         iosMain.dependencies {
             implementation("io.ktor:ktor-client-darwin:3.2.3")
@@ -57,6 +58,8 @@ android {
         targetSdk = 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInt()
         versionName = "0.1." + (System.getenv("VERSION_CODE") ?: "0")
+        // PAYWALL=off ger ett testbygge utan provperiod och köp (Actions → Android → Run workflow)
+        buildConfigField("boolean", "PAYWALL", if (System.getenv("PAYWALL") == "off") "false" else "true")
         buildConfigField("String", "DATA_URL", "\"${project.findProperty("snometerDataUrl")}\"")
     }
     buildFeatures { buildConfig = true }

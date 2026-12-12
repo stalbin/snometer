@@ -18,6 +18,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.statement.bodyAsText
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.jsonObject
 import org.jetbrains.compose.resources.ExperimentalResourceApi
@@ -43,6 +44,23 @@ fun App() {
     var code by remember { mutableStateOf("en") }
     var loaded by remember { mutableStateOf<Loaded?>(null) }
     var failed by remember { mutableStateOf(false) }
+    // provperiod och köp
+    var owned by remember { mutableStateOf(Platform.getPref(PREF_OWNED) == "1") }
+    var price by remember { mutableStateOf<String?>(null) }
+    var result by remember { mutableStateOf<Buy?>(null) }
+    var now by remember { mutableStateOf(Platform.now()) }
+    val first = remember { trialStart(Platform.now()) }
+    val onState: (Boolean, String?) -> Unit = { o, p ->
+        owned = o
+        if (p != null) price = p
+        Platform.setPref(PREF_OWNED, if (o) "1" else "0")
+    }
+    val buy: () -> Unit = { result = null; Billing.buy { result = it } }
+    LaunchedEffect(Unit) {
+        if (!Platform.paywall) return@LaunchedEffect
+        Billing.start(onState)
+        while (true) { delay(60_000); now = Platform.now() }   // provperioden kan ta slut medan appen är öppen
+    }
 
     LaunchedEffect(Unit) {
         val l = withContext(Dispatchers.Default) { loadLangs() }
@@ -67,11 +85,18 @@ fun App() {
         Box(Modifier.fillMaxSize().background(pal.bg).windowInsetsPadding(WindowInsets.safeDrawing)) {
             val l = langs
             if (l != null) {
-                MainScreen(
-                    langs = l, code = code,
-                    onLang = { code = it; Platform.setPref(PREF_LANG, it) },
-                    loaded = loaded, failed = failed,
-                )
+                val left = trialDaysLeft(first, now)
+                if (Platform.paywall && !owned && left == 0) {
+                    Paywall(l[code], l.app, price, result, onBuy = buy,
+                        onRestore = { result = null; Billing.start(onState) })
+                } else {
+                    MainScreen(
+                        langs = l, code = code,
+                        onLang = { code = it; Platform.setPref(PREF_LANG, it) },
+                        loaded = loaded, failed = failed,
+                        banner = if (Platform.paywall && !owned) { L -> TrialBanner(L, left, price, result, buy) } else null,
+                    )
+                }
             }
         }
     }
