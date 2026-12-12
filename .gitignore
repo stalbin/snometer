@@ -8,3 +8,9 @@ __pycache__/
 !/prototyp/**/*.py
 !/prototyp/**/*.sh
 !/prototyp/**/*.md
+# Android/Gradle
+/app/**/build/
+/app/.gradle/
+/app/.kotlin/
+/app/local.properties
+*.jks
