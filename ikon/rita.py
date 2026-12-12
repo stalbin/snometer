@@ -24,7 +24,9 @@ def sun(c=SUN, sx=790, sy=215):
         out += [f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{w}" fill="{c}"/>' for x, y in (p1, p2)]
     return "".join(out) + f'<circle cx="{sx}" cy="{sy}" r="105" fill="{c}"/>'
 def flakes(c=W):
-    return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in [(188, 188, 26), (420, 150, 21), (700, 420, 17), (256, 427, 17)])
+    return "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' for x, y, r in [(188, 188, 26), (420, 150, 21), (700, 420, 17), (256, 427, 17),
+            (100, 330, 15), (330, 300, 19), (560, 120, 14), (130, 570, 18), (390, 520, 14), (290, 690, 16),
+            (860, 520, 18), (680, 610, 15), (940, 420, 13), (850, 720, 16), (470, 380, 12), (200, 790, 13)])
 svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">{body}</svg>\n'
 SNOW = '<path d="M0,940 Q512,760 1024,910 L1024,1024 L0,1024 Z" fill="{c}"/>'
 # Android adaptiv ikon: motivet skalas till 2/3 kring mitten (säker zon), snön går ut till kanterna
