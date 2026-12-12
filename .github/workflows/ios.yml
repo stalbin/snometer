@@ -57,7 +57,23 @@ jobs:
         if: env.HAS_KEYS == 'true'
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-        run: printf '%s\n' "$ASC_KEY_P8" > "$RUNNER_TEMP/asc.p8"
+        # tål att nyckeln klistrats in med eller utan BEGIN/END-rader, på en rad eller base64-kodad; innehållet skrivs aldrig ut
+        run: |
+          python3 - <<'PY'
+          import base64, os, re
+          raw = os.environ["ASC_KEY_P8"].strip()
+          if "BEGIN" not in raw:
+              try:
+                  dec = base64.b64decode(raw, validate=False).decode()
+                  if "BEGIN" in dec: raw = dec.strip()
+              except Exception:
+                  pass
+          body = re.sub(r"-----(BEGIN|END) [A-Z ]+-----", "", raw)
+          body = re.sub(r"[^A-Za-z0-9+/=]", "", body)
+          pem = "-----BEGIN PRIVATE KEY-----\n" + "\n".join(body[i:i+64] for i in range(0, len(body), 64)) + "\n-----END PRIVATE KEY-----\n"
+          open(os.path.join(os.environ["RUNNER_TEMP"], "asc.p8"), "w").write(pem)
+          print("nyckel: BEGIN-rad i hemligheten:", "BEGIN" in os.environ["ASC_KEY_P8"], "| tecken i nyckeldelen:", len(body))
+          PY
 
       - name: Arkivera och ladda upp till TestFlight
         if: env.HAS_KEYS == 'true'
