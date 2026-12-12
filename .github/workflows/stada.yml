@@ -1,0 +1,48 @@
+# Städning: behåller bara de tre senaste körningarna av varje arbetsflöde och den nyaste datacachen.
+# Körs efter varje nattlig körning, en gång i veckan och kan startas för hand.
+name: Städa
+
+on:
+  workflow_run:
+    workflows: ["Nattlig data"]
+    types: [completed]
+  schedule:
+    - cron: "0 5 * * 0"         # söndagar 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: stada
+  cancel-in-progress: false
+
+jobs:
+  stada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BEHALL: 3
+    steps:
+      - name: Ta bort gamla körningar
+        run: |
+          for wf in $(gh api "repos/$REPO/actions/workflows" --jq '.workflows[].id'); do
+            # körningar som är klara, nyaste först; hoppa över de $BEHALL första
+            gh api --paginate "repos/$REPO/actions/workflows/$wf/runs?status=completed&per_page=100" --jq '.workflow_runs[].id' \
+              | tail -n +$((BEHALL + 1)) \
+              | while read id; do
+                  echo "tar bort körning $id"
+                  gh api -X DELETE "repos/$REPO/actions/runs/$id" || true
+                done
+          done
+
+      - name: Ta bort gamla datacacher (behåll den nyaste)
+        run: |
+          gh api --paginate "repos/$REPO/actions/caches?key=data-&sort=created_at&direction=desc&per_page=100" --jq '.actions_caches[].id' \
+            | tail -n +2 \
+            | while read id; do
+                echo "tar bort cache $id"
+                gh api -X DELETE "repos/$REPO/actions/caches/$id" || true
+              done
