@@ -60,11 +60,12 @@ fun SpotCard(s: Spot, v: Double?, sel: Selection, limit: Int, L: Lang, period: S
                     }
                 }
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(start = 12.dp)) {
+                    // vad siffran är står före siffran
+                    Text(if (sel.single) L.s("dateLbl") else L.s("rangeLbl"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, textAlign = TextAlign.End)
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(cmText(v), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = pal.ink, lineHeight = 34.sp)
                         Text("cm", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, modifier = Modifier.padding(start = 2.dp, bottom = 3.dp))
                     }
-                    Text(if (sel.single) L.s("dateLbl") else L.s("rangeLbl"), fontSize = 11.sp, color = pal.muted, textAlign = TextAlign.End)
                     Text(sel.label, fontSize = 11.sp, color = pal.muted, textAlign = TextAlign.End)
                 }
             }
