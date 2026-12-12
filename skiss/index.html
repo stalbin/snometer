@@ -233,10 +233,10 @@ function card(p,s,v){const t=L();
      <div class="stat"><div class="lbl">${t.month}</div><div class="v">${m===null?t.nodata:cm(m)+" cm"}</div><div class="s">${esc(s.mLabel)}</div></div>
      <div class="stat"><div class="lbl">${t.winters}</div><div class="v">${esc(winTxt)}</div><div class="s">${esc(DATA.period)}</div></div>
    </div>
-   <div class="today"><span class="dot ${cs}"></span><b>${t.today}</b><span>${ct}</span></div>
+   ${cs==="fresh"?"":`<div class="today"><span class="dot ${cs}"></span><b>${t.today}</b><span>${ct}</span></div>`}
    <details><summary>${t.readmore}</summary><div class="more">
      ${note?`<div class="note${p.m?" model":""}">${esc(note)}</div>`:""}
-     <dl><dt>${t.station}</dt><dd>${esc(isNve(p)?t.nveSt:sname(p,st))}</dd>
+     <dl>${cs==="fresh"?`<dt>${t.today}</dt><dd>${ct}</dd>`:""}<dt>${t.station}</dt><dd>${esc(isNve(p)?t.nveSt:sname(p,st))}</dd>
        ${isNve(p)?"":`<dt>${t.dist}</dt><dd>${st.dist?st.dist+" km":t.same}</dd>`}
        ${st.alt!=null?`<dt>${t.alt}</dt><dd>${st.alt} m</dd>`:""}
        <dt>${t.src}</dt><dd>${esc(st.src||"")}</dd>

@@ -87,13 +87,16 @@ fun SpotCard(s: Spot, v: Double?, sel: Selection, limit: Int, L: Lang, period: S
                 Stat(L.s("winters"), winTxt, period, Modifier.weight(1f))
             }
 
+            // dagens värde står redan som stora siffran; raden behövs bara när det saknas eller är försenat
             val (state, text) = curText(s, L)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                val dot = when (state) { "fresh" -> pal.ok; "delayed" -> pal.warn; else -> pal.miss }
-                Box(Modifier.size(9.dp).background(dot, CircleShape))
-                Text(L.s("today"), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = pal.ink)
+            if (state != "fresh") {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val dot = if (state == "delayed") pal.warn else pal.miss
+                    Box(Modifier.size(9.dp).background(dot, CircleShape))
+                    Text(L.s("today"), fontWeight = FontWeight.Bold, fontSize = 14.sp, color = pal.ink)
+                }
+                Text(text, fontSize = 14.sp, color = pal.ink)
             }
-            Text(text, fontSize = 14.sp, color = pal.ink)
 
             HorizontalDivider(color = pal.line)
             Text((if (open) "− " else "+ ") + L.s("readmore"), color = pal.accent, fontWeight = FontWeight.SemiBold, fontSize = 14.sp,
@@ -165,6 +168,7 @@ private fun More(s: Spot, sel: Selection, L: Lang, period: String) {
                 modifier = Modifier.fillMaxWidth().background(if (p.m) pal.modelSoft else pal.warnSoft, RoundedCornerShape(8.dp)).padding(horizontal = 12.dp, vertical = 10.dp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            curText(s, L).let { (state, text) -> if (state == "fresh") Info(L.s("today"), text) }
             Info(L.s("station"), if (s.isNveModel) L.s("nveSt") else s.stationName(L))
             if (!s.isNveModel) Info(L.s("dist"), st?.dist?.takeIf { it > 0 }?.let { "${it.roundToInt()} km" } ?: L.s("same"))
             st?.alt?.let { Info(L.s("alt"), "${it.roundToInt()} m") }
