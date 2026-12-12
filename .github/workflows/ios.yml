@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   bygg:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 60
     defaults:
       run:
@@ -43,9 +43,12 @@ jobs:
       - name: Xcode-projektet
         run: |
           chmod +x ../gradlew
+          # App Store Connect kräver iOS 26-SDK eller senare: välj den nyaste Xcode som finns på maskinen
+          XC=$(ls -d /Applications/Xcode_*.app | sort -V | tail -n1)
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
           brew install xcodegen
           xcodegen generate
-          xcodebuild -version
 
       - name: Kontrollbygge (osignerat)
         if: env.HAS_KEYS != 'true'
