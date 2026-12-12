@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 /prototyp/cache/
 *.env
+# hämtad data och mellanresultat i prototypen; bara kod versionshanteras
+/prototyp/**
+!/prototyp/**/
+!/prototyp/**/*.py
+!/prototyp/**/*.sh
+!/prototyp/**/*.md
