@@ -68,7 +68,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .chip.warn{background:var(--warn-soft);color:var(--warn)}
 .chip.model{background:var(--model-soft);color:var(--model)}
 .chip.ok{background:var(--ok-soft);color:var(--ok)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stat{background:var(--bg);border-radius:8px;padding:8px 10px;min-width:0}
 .stat .lbl{font-size:.66rem}
 .stat .v{font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
@@ -95,7 +95,7 @@ th{color:var(--muted);font-weight:600;font-size:.75rem}
 .empty{color:var(--muted);text-align:center;padding:30px 10px}
 .morebtn{font:600 .9rem var(--f-body);background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;align-self:center}
 .foot{color:var(--muted);font-size:.78rem}
-@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.big{font-size:1.8rem}}
+@media (max-width:620px){.stats{grid-template-columns:1fr 1fr}.big{font-size:1.8rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -214,10 +214,10 @@ function curve(p,s){const W=600,H=70,P=4,max=Math.max(limit||0,10,...p.mean.filt
    <path d="${area}" fill="var(--snow)" opacity=".55"/><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
    ${lim}${ticks}</svg>`}
 function card(p,s,v){const t=L();
+  const [cs,ct]=curText(p),st=p.st||{},note=noteText(p);
   const [wk,wn]=winters(p,s.ids,limit||1),w=avgIdx(p,s.wkIds),m=avgIdx(p,s.mIds);
   const chips=[`<span class="chip">${esc(t.G[p.g]||p.g)} · ${esc(country(p.c))}</span>`,`<span class="chip">${p.t==="skidort"?t.ski_t:t.ort_t}</span>`];
   if(p.m)chips.push(`<span class="chip model">${t.model}</span>`);else if(!p.r)chips.push(`<span class="chip warn">⚠ ${t.uncertain}</span>`);
-  const [cs,ct]=curText(p),st=p.st||{},note=noteText(p);
   const per=Object.entries(p.S).map(([y,arr])=>{const xs=s.ids.map(i=>arr[i]).filter(x=>x!==null);return `<tr><td>${y}/${String(+y+1).slice(2)}</td><td>${xs.length?Math.round(xs.reduce((a,b)=>a+b,0)/xs.length)+" cm":t.nodata}</td></tr>`}).join("");
   const MON=[[11,0,29],[12,30,60],[1,61,91],[2,92,119],[3,120,150],[4,151,180]];
   const mt=MON.map(([mm,a,b])=>{const ids=[];for(let i=a;i<=b;i++)ids.push(i);const x=avgIdx(p,ids);return `<td>${x===null?"–":Math.round(x)}</td>`}).join("");
@@ -225,9 +225,10 @@ function card(p,s,v){const t=L();
   const winTxt=limit>0?F(t.winOK,{k:wk,n:wn,l:limit}):F(t.winAll,{n:wn,winw:pw("win",wn)});
   return `<article class="card">
    <div class="top"><div style="min-width:0"><h2 class="name">${esc(pname(p))}</h2><div class="chips" style="margin-top:6px">${chips.join("")}</div></div>
-     <div class="big"><small class="pre">${s.single?t.dateLbl:t.rangeLbl}</small>${cm(v)}<span>cm</span><small>${esc(s.label)}</small></div></div>
+     <div class="big"><small class="pre">${t.todayBig}</small>${cs==="fresh"?Math.round(p.cur.cm):"–"}<span>cm</span><small>${cs==="fresh"?esc(fmtDay(parseD(p.cur.date))):""}</small></div></div>
    ${curve(p,s)}
    <div class="stats">
+     <div class="stat"><div class="lbl">${s.single?t.dateLbl:t.rangeLbl}</div><div class="v">${v===null?t.nodata:cm(v)+" cm"}</div><div class="s">${esc(s.label)}</div></div>
      <div class="stat"><div class="lbl">${t.week}</div><div class="v">${w===null?t.nodata:cm(w)+" cm"}</div><div class="s">${esc(s.wkLabel)}</div></div>
      <div class="stat"><div class="lbl">${t.month}</div><div class="v">${m===null?t.nodata:cm(m)+" cm"}</div><div class="s">${esc(s.mLabel)}</div></div>
      <div class="stat"><div class="lbl">${t.winters}</div><div class="v">${esc(winTxt)}</div><div class="s">${esc(DATA.period)}</div></div>

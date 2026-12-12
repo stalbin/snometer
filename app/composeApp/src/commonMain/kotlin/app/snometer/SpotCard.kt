@@ -59,14 +59,16 @@ fun SpotCard(s: Spot, v: Double?, sel: Selection, limit: Int, L: Lang, period: S
                         else if (!p.r) Chip("⚠ " + L.s("uncertain"), pal.warnSoft, pal.warn)
                     }
                 }
+                // stora siffran är alltid dagens snödjup, oavsett valt datum
+                val cur = p.cur
+                val fresh = cur?.state == "fresh"
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(start = 12.dp)) {
-                    // vad siffran är står före siffran
-                    Text(if (sel.single) L.s("dateLbl") else L.s("rangeLbl"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, textAlign = TextAlign.End)
+                    Text(L.s("todayBig"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, textAlign = TextAlign.End)
                     Row(verticalAlignment = Alignment.Bottom) {
-                        Text(cmText(v), fontSize = 34.sp, fontWeight = FontWeight.Bold, color = pal.ink, lineHeight = 34.sp)
+                        Text(if (fresh) cmText(cur?.cm) else "–", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = pal.ink, lineHeight = 34.sp)
                         Text("cm", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, modifier = Modifier.padding(start = 2.dp, bottom = 3.dp))
                     }
-                    Text(sel.label, fontSize = 11.sp, color = pal.muted, textAlign = TextAlign.End)
+                    if (fresh) Text(Day.parse(cur?.date)?.let { L.fmtDay(it) } ?: "", fontSize = 11.sp, color = pal.muted, textAlign = TextAlign.End)
                 }
             }
 
@@ -77,7 +79,10 @@ fun SpotCard(s: Spot, v: Double?, sel: Selection, limit: Int, L: Lang, period: S
             val m = avgIdx(s, sel.mIds)
             val winTxt = if (limit > 0) F(L.s("winOK"), "k" to wk, "n" to wn, "l" to limit) else F(L.s("winAll"), "n" to wn, "winw" to L.pw("win", wn))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Stat(if (sel.single) L.s("dateLbl") else L.s("rangeLbl"), if (v == null) L.s("nodata") else "${cmText(v)} cm", sel.label, Modifier.weight(1f))
                 Stat(L.s("week"), if (w == null) L.s("nodata") else "${cmText(w)} cm", sel.wkLabel, Modifier.weight(1f))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Stat(L.s("month"), if (m == null) L.s("nodata") else "${cmText(m)} cm", sel.mLabel, Modifier.weight(1f))
                 Stat(L.s("winters"), winTxt, period, Modifier.weight(1f))
             }
