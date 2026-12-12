@@ -51,6 +51,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -164,7 +165,8 @@ private fun Panel(L: Lang, loaded: Loaded?, f: Filter, onFilter: (Filter) -> Uni
                     colors = OutlinedTextFieldDefaults.colors(focusedContainerColor = pal.bg, unfocusedContainerColor = pal.bg, unfocusedBorderColor = pal.line),
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            // båda datumrutorna på samma nivå: etiketterna på en rad, rutorna nederkant mot nederkant
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Bottom) {
                 Field(L.s("d1"), Modifier.weight(1f)) { DateButton(L, a, allowClear = false, onPick = onA) }
                 Field(L.s("d2"), Modifier.weight(1f)) { DateButton(L, b, allowClear = true, onPick = onB) }
             }
@@ -197,7 +199,8 @@ private fun Panel(L: Lang, loaded: Loaded?, f: Filter, onFilter: (Filter) -> Uni
 @Composable
 private fun Field(label: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(5.dp)) {
-        Text(label.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp, color = LocalPal.current.muted)
+        Text(label.uppercase(), fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 0.8.sp, color = LocalPal.current.muted,
+            maxLines = 1, overflow = TextOverflow.Ellipsis)
         content()
     }
 }
