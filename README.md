@@ -15,6 +15,7 @@ Tänkt upplägg, som i `svenska-kyrkans-konserter`: Python-hämtare → JSON i e
 | Mapp | Innehåll |
 |---|---|
 | `skiss/` | Klickbar webbskiss (`index.html`, `i18n.js`, `data.json` med 1 414 orter). Publicerad privat som Claude-artefakt. |
+| `ikon/` | Appikonen (snökäpp med sol). `rita.py` ritar SVG-filerna och `exportera.sh` gör PNG för App Store, Play och Androids adaptiva och monokroma ikon. |
 | `prototyp/` | Prototypskripten. De återskapades ur sessionsloggen efter att den tillfälliga mappen rensades vid en omstart. |
 
 ### Hämtare
@@ -38,7 +39,7 @@ Indata som tidigare hämtades med engångskommandon har nu egna skript i `protot
 **Provkört 2026-12-12:** `hamta_ee`, `hamta_norden` (`fmi_st`, `kommuner`, `fi_kommuner`), `hamta_alp` (`si`, `bz`) och `hamta_karp` (`shmu`, `osm`). Dessutom `hamta_pyr` (`osm`).
 De tunga stegen är inte körda än, med tanke på datorns minne: `de`, `fr`, `ch`, `lom`, `tn`, `imgw`, `chmi`, `mf` och `cat`.
 
-Hämtad data hamnar bredvid skripten i `prototyp/` och versionshanteras inte (se `.gitignore`).
+Hela kedjan körs med `bash prototyp/kor_kedjan.sh [norden alp karp kauk pyr ee export]`, och loggen hamnar i `prototyp/logg/`. Hämtad data hamnar bredvid skripten i `prototyp/` och versionshanteras inte (se `.gitignore`).
 
 ### Prototypen är inte körbar i sin helhet än
 - **Skripten är återskapade ur sessionsloggen** och syntaxkontrollerade, men beräkningsskripten är inte körda efter återskapandet.
