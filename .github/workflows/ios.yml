@@ -1,6 +1,6 @@
 # Bygger iOS-appen på en Mac hos GitHub. Utan Apple-hemligheterna görs bara ett osignerat kontrollbygge;
 # med dem signeras appen automatiskt (molnsignering via App Store Connect-nyckeln) och laddas upp till TestFlight.
-# Hemligheter: APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (innehållet i .p8-filen; nyckeln ska ha rollen Admin).
+# Hemligheter: ASC_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (innehållet i .p8-filen; nyckeln ska ha rollen Admin).
 name: iOS
 
 on:
@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: app/iosApp
     env:
-      HAS_KEYS: ${{ secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
+      HAS_KEYS: ${{ secrets.ASC_KEY_P8 != '' && secrets.ASC_TEAM_ID != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -62,7 +62,7 @@ jobs:
       - name: Arkivera och ladda upp till TestFlight
         if: env.HAS_KEYS == 'true'
         env:
-          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          TEAM: ${{ secrets.ASC_TEAM_ID }}
           KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ISSUER: ${{ secrets.ASC_ISSUER_ID }}
         run: |
