@@ -1,0 +1,18 @@
+# Snabb kontroll vid varje push: alla Python-skript ska gå att kompilera och skalskripten ska vara giltiga.
+name: Kodkontroll
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m compileall -q prototyp ikon
+      - run: for f in $(git ls-files '*.sh'); do bash -n "$f"; done
