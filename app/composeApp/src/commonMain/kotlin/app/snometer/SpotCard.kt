@@ -159,8 +159,8 @@ private fun More(s: Spot, sel: Selection, L: Lang, period: String) {
                 modifier = Modifier.fillMaxWidth().background(if (p.m) pal.modelSoft else pal.warnSoft, RoundedCornerShape(8.dp)).padding(horizontal = 12.dp, vertical = 10.dp))
         }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Info(L.s("station"), s.stationName(L))
-            Info(L.s("dist"), st?.dist?.takeIf { it > 0 }?.let { "${it.roundToInt()} km" } ?: L.s("same"))
+            Info(L.s("station"), if (s.isNveModel) L.s("nveSt") else s.stationName(L))
+            if (!s.isNveModel) Info(L.s("dist"), st?.dist?.takeIf { it > 0 }?.let { "${it.roundToInt()} km" } ?: L.s("same"))
             st?.alt?.let { Info(L.s("alt"), "${it.roundToInt()} m") }
             Info(L.s("src"), st?.src ?: "")
             Info(L.s("period"), "$period (${s.seasons.size})")

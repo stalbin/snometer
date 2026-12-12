@@ -191,8 +191,9 @@ const sname=(p,st)=>pick(st&&st.names,(st&&st.name)||"",p.c);
 function noteText(p){const k=p.nk;if(!k)return "";const N=L().N;
   const v={st:k.st,km:k.km,alt:k.alt,n:k.n,tot:k.tot,src:(p.st&&p.st.src)||"",country:k.cc?country(k.cc):"",seaw:pw("sea",k.n||0)};
   let t=F(N[k.k]||"",v);if(k.k==="sk")t+=" "+(k.low?N.sk_low:N.sk_high);return t}
+const isNve=p=>(p.st&&p.st.src)==="NVE (modell)";
 function curText(p){const c=p.cur||{},t=L(),st0=p.st||{},stn=c.station&&c.station===st0.name?sname(p,st0):(c.station||"");
-  if(c.state==="fresh"){let s=F(t.fresh,{cm:Math.round(c.cm),st:esc(stn),d:fmtDay(parseD(c.date))});
+  if(c.state==="fresh"){let s=F(isNve(p)?t.freshModel:t.fresh,{cm:Math.round(c.cm),st:esc(stn),d:fmtDay(parseD(c.date))});
     if(c.other_station)s+=` · ${F(t.other,{km:c.station_dist,alt:Math.round(c.station_alt)})}`;return ["fresh",s]}
   if(c.state==="delayed"){const n=c.age_days;return ["delayed",esc(F(t.delayed,{d:fmtLong(parseD(c.date)),n,dayw:pw("day",n),st:stn,cm:Math.round(c.cm)}))]}
   return ["missing",esc(t.missing)]}
@@ -232,8 +233,8 @@ function card(p,s,v){const t=L();
    <div class="today"><span class="dot ${cs}"></span><b>${t.today}</b><span>${ct}</span></div>
    <details><summary>${t.readmore}</summary><div class="more">
      ${note?`<div class="note${p.m?" model":""}">${esc(note)}</div>`:""}
-     <dl><dt>${t.station}</dt><dd>${esc(sname(p,st))}</dd>
-       <dt>${t.dist}</dt><dd>${st.dist?st.dist+" km":t.same}</dd>
+     <dl><dt>${t.station}</dt><dd>${esc(isNve(p)?t.nveSt:sname(p,st))}</dd>
+       ${isNve(p)?"":`<dt>${t.dist}</dt><dd>${st.dist?st.dist+" km":t.same}</dd>`}
        ${st.alt!=null?`<dt>${t.alt}</dt><dd>${st.alt} m</dd>`:""}
        <dt>${t.src}</dt><dd>${esc(st.src||"")}</dd>
        <dt>${t.period}</dt><dd>${esc(DATA.period)} (${Object.keys(p.S).length})</dd>

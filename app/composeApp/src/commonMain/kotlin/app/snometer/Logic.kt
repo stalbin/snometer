@@ -116,6 +116,9 @@ fun pick(names: Map<String, String>?, fallback: String, cc: String, lang: String
     return fallback
 }
 
+/** Orter vars värden kommer från NVE:s snömodell seNorge (ingen mätstation). */
+val Spot.isNveModel: Boolean get() = p.st?.src == "NVE (modell)"
+
 fun Spot.name(lang: Lang) = pick(p.ns, p.n, p.c, lang.code)
 fun Spot.stationName(lang: Lang) = pick(p.st?.names, p.st?.name ?: "", p.c, lang.code)
 
@@ -137,7 +140,7 @@ fun curText(s: Spot, L: Lang): Pair<String, String> {
     val stn = if (c.station != null && c.station == st0?.name) s.stationName(L) else (c.station ?: "")
     return when (c.state) {
         "fresh" -> {
-            var t = F(L.s("fresh"), "cm" to cmText(c.cm), "st" to stn, "d" to (Day.parse(c.date)?.let { L.fmtDay(it) } ?: ""))
+            var t = F(L.s(if (s.isNveModel) "freshModel" else "fresh"), "cm" to cmText(c.cm), "st" to stn, "d" to (Day.parse(c.date)?.let { L.fmtDay(it) } ?: ""))
             if (c.other_station == true) t += " · " + F(L.s("other"), "km" to c.station_dist?.roundToInt(), "alt" to c.station_alt?.roundToInt())
             "fresh" to t
         }
