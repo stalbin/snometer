@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 
 const val PAGE = 40
@@ -91,7 +92,8 @@ fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loa
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         val hits = F(L.s("hits"), "n" to L.nf(results.size), "t" to L.nf(loaded.spots.size))
                         Text(hits, color = pal.muted, fontSize = 13.sp)
-                        Text(if (filter.query.isNotBlank()) L.s("searchnote") else L.s("sortnote"), color = pal.muted, fontSize = 13.sp)
+                        Text(if (filter.query.isNotBlank()) L.s("searchnote") else L.s("sortnote"), color = pal.muted, fontSize = 13.sp,
+                            textAlign = TextAlign.End, modifier = Modifier.weight(1f).padding(start = 12.dp))
                     }
                 }
                 if (results.isEmpty()) item { Empty(L.s("none")) }
