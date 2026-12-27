@@ -28,6 +28,7 @@ const val DATA_URL = "https://raw.githubusercontent.com/stalbin/snometer-data/ma
 const val PREF_LANG = "snodjup-lang"
 const val PREF_WELCOME = "snodjup-welcome"
 const val WELCOME_VERSION = "6"
+const val PREF_GUIDE = "snodjup-guide"
 
 @OptIn(ExperimentalResourceApi::class)
 private suspend fun loadLangs(): Langs =

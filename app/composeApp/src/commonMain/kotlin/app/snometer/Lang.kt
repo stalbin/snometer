@@ -22,6 +22,14 @@ class Lang(val code: String, private val o: JsonObject) {
     fun W(k: String): String = obj("W")?.get(k)?.jsonPrimitive?.contentOrNull ?: ""
     fun country(cc: String): String = obj("countries")?.get(cc)?.jsonPrimitive?.contentOrNull ?: cc
 
+    /** Bruksanvisningen (U i i18n.json). {nyckel} i texten ersätts med språkets text för nyckeln, t.ex. {q} = "Sök ort". */
+    fun U(k: String): String = obj("U")?.get(k)?.jsonPrimitive?.contentOrNull ?: ""
+    val guide: List<Pair<String, String>> = (obj("U")?.get("s") as? JsonArray)?.mapNotNull { e ->
+        val x = e as? JsonArray ?: return@mapNotNull null
+        val fill = { t: String -> Regex("\\{(\\w+)\\}").replace(t) { m -> s(m.groupValues[1]).ifEmpty { m.value } } }
+        fill(x[0].jsonPrimitive.content) to fill(x[1].jsonPrimitive.content)
+    } ?: emptyList()
+
     private val plural = list("plural")
     /** Böjt ord, t.ex. pw("day", 3) = "dagar". */
     fun pw(kind: String, n: Int): String {

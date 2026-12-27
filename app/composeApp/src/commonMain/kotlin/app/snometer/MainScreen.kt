@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -67,6 +69,8 @@ fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loa
     var dateB by remember { mutableStateOf<Day?>(null) }
     var shown by remember { mutableIntStateOf(PAGE) }
     var welcome by remember { mutableStateOf(Platform.getPref(PREF_WELCOME) != WELCOME_VERSION) }
+    // bruksanvisningen visas efter välkomstrutan, och en gång för den som redan har sett välkomstrutan
+    var guide by remember { mutableStateOf(!welcome && Platform.getPref(PREF_GUIDE) != "1") }
 
     val today = loaded?.let { Day.parse(it.data.today) }
     val a = dateA ?: today ?: Day(2026, 1, 15)
@@ -76,7 +80,7 @@ fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loa
     fun update(f: Filter) { filter = f; shown = PAGE }
 
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Header(langs, L, onInfo = { welcome = true }, onLang = onLang) }
+        item { Header(langs, L, onInfo = { guide = true }, onLang = onLang) }
         if (banner != null) item { banner(L) }
         item {
             Panel(L, loaded, filter, ::update, a, dateB,
@@ -114,7 +118,8 @@ fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loa
         }
     }
 
-    if (welcome) Welcome(langs, L) { welcome = false; Platform.setPref(PREF_WELCOME, WELCOME_VERSION) }
+    if (welcome) Welcome(langs, L) { welcome = false; Platform.setPref(PREF_WELCOME, WELCOME_VERSION); guide = true }
+    else if (guide) Guide(L, onAbout = { guide = false; welcome = true }) { guide = false; Platform.setPref(PREF_GUIDE, "1") }
 }
 
 @Composable
@@ -287,6 +292,33 @@ private fun Welcome(langs: Langs, L: Lang, onClose: () -> Unit) {
         },
         confirmButton = {
             Button(onClick = onClose, colors = ButtonDefaults.buttonColors(containerColor = pal.accent, contentColor = pal.surface)) { Text(L.W("ok")) }
+        },
+    )
+}
+
+/** Bruksanvisningen bakom (i). "Om uppgifterna" visar välkomstrutan igen. */
+@Composable
+private fun Guide(L: Lang, onAbout: () -> Unit, onClose: () -> Unit) {
+    val pal = LocalPal.current
+    AlertDialog(
+        onDismissRequest = onClose,
+        containerColor = pal.surface,
+        title = { Text(L.U("h"), fontWeight = FontWeight.Bold, fontSize = 24.sp, color = pal.ink) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                for ((h, t) in L.guide) {
+                    Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text(h, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, color = pal.ink)
+                        Text(t, fontSize = 14.sp, color = pal.ink, lineHeight = 20.sp)
+                    }
+                }
+                val ai = L.W("ai")
+                if (ai.isNotEmpty()) Text(ai, color = pal.muted, fontSize = 13.sp)
+            }
+        },
+        dismissButton = { TextButton(onClick = onAbout) { Text(L.W("info"), color = pal.accent) } },
+        confirmButton = {
+            Button(onClick = onClose, colors = ButtonDefaults.buttonColors(containerColor = pal.accent, contentColor = pal.surface)) { Text(L.U("ok")) }
         },
     )
 }
