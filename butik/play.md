@@ -297,7 +297,7 @@ Combien de neige y a-t-il d'habitude ? Snometer affiche la hauteur de neige de p
 • Courbe de toute la saison, de novembre à avril
 • Filtres par hauteur minimale, région, pays et type (localité ou station)
 
-Régions : Pays nordiques, Alpes, Pyrénées, Carpates et Caucase.
+Régions : Pays nordiques, Alpes, Pyrénées, Carpates, Caucase et pays baltes.
 
 Les données proviennent des services météorologiques nationaux et de modèles de neige, mises à jour chaque nuit. L'application fonctionne aussi hors ligne avec les dernières données. 16 langues. Sans publicité, sans compte, sans pistage.
 ```
@@ -327,7 +327,7 @@ Espesor de nieve hoy y media de cinco años para 1.400 lugares y estaciones.
 • Curva de toda la temporada, de noviembre a abril
 • Filtra por espesor mínimo, zona, país y tipo (localidad o estación)
 
-Zonas: Países nórdicos, Alpes, Pirineos, Cárpatos y Cáucaso.
+Zonas: Países nórdicos, Alpes, Pirineos, Cárpatos, Cáucaso y países bálticos.
 
 Los datos proceden de los servicios meteorológicos nacionales y de modelos de nieve, y se actualizan cada noche. La aplicación funciona también sin conexión con los últimos datos. 16 idiomas. Sin anuncios, sin cuenta, sin rastreo.
 ```
@@ -357,7 +357,7 @@ Quanta neu sol haver-hi? Snometer mostra el gruix de neu de més de 1.400 locali
 • Corba de tota la temporada, de novembre a abril
 • Filtra per gruix mínim, zona, país i tipus (localitat o estació)
 
-Zones: Països nòrdics, Alps, Pirineus, Carpats i Caucas.
+Zones: Països nòrdics, Alps, Pirineus, Carpats, Caucas i països bàltics.
 
 Les dades provenen dels serveis meteorològics nacionals i de models de neu, i s'actualitzen cada nit. L'aplicació també funciona sense connexió amb les últimes dades. 16 idiomes. Sense anuncis, sense compte, sense seguiment.
 ```
@@ -387,7 +387,7 @@ Quanta neve c'è di solito? Snometer mostra l'altezza della neve per oltre 1.400
 • Curva dell'intera stagione, da novembre ad aprile
 • Filtra per altezza minima, area, paese e tipo (località o stazione)
 
-Aree: Paesi nordici, Alpi, Pirenei, Carpazi e Caucaso.
+Aree: Paesi nordici, Alpi, Pirenei, Carpazi, Caucaso e Paesi baltici.
 
 I dati provengono dai servizi meteorologici nazionali e da modelli della neve e vengono aggiornati ogni notte. L'app funziona anche offline con gli ultimi dati. 16 lingue. Niente pubblicità, nessun account, nessun tracciamento.
 ```
@@ -417,7 +417,7 @@ Koliko snega je običajno? Snometer prikazuje višino snega za več kot 1400 kra
 • Krivulja za vso sezono, od novembra do aprila
 • Filtri po najmanjši višini, območju, državi in vrsti (kraj ali smučišče)
 
-Območja: Nordijske države, Alpe, Pireneji, Karpati in Kavkaz.
+Območja: Nordijske države, Alpe, Pireneji, Karpati, Kavkaz in Baltik.
 
 Podatki prihajajo od nacionalnih meteoroloških služb in snežnih modelov in se posodobijo vsako noč. Aplikacija deluje tudi brez povezave z zadnjimi podatki. 16 jezikov. Brez oglasov, brez računa, brez sledenja.
 ```
@@ -447,7 +447,7 @@ Kolik sněhu obvykle leží? Snometer ukazuje výšku sněhu pro více než 1 40
 • Křivka celé sezóny od listopadu do dubna
 • Filtry podle minimální výšky, oblasti, země a typu (místo nebo středisko)
 
-Oblasti: Severské země, Alpy, Pyreneje, Karpaty a Kavkaz.
+Oblasti: Severské země, Alpy, Pyreneje, Karpaty, Kavkaz a Pobaltí.
 
 Data pocházejí od národních meteorologických služeb a sněhových modelů a aktualizují se každou noc. Aplikace funguje i offline s posledními daty. 16 jazyků. Bez reklam, bez účtu, bez sledování.
 ```
@@ -477,7 +477,7 @@ Koľko snehu zvyčajne leží? Snometer ukazuje výšku snehu pre viac ako 1 400
 • Krivka celej sezóny od novembra do apríla
 • Filtre podľa minimálnej výšky, oblasti, krajiny a typu (miesto alebo stredisko)
 
-Oblasti: Severské krajiny, Alpy, Pyreneje, Karpaty a Kaukaz.
+Oblasti: Severské krajiny, Alpy, Pyreneje, Karpaty, Kaukaz a Pobaltie.
 
 Údaje pochádzajú od národných meteorologických služieb a snehových modelov a aktualizujú sa každú noc. Aplikácia funguje aj offline s poslednými údajmi. 16 jazykov. Bez reklám, bez účtu, bez sledovania.
 ```
@@ -507,7 +507,7 @@ Ile śniegu zwykle leży? Snometer pokazuje grubość pokrywy śnieżnej dla pon
 • Krzywa całego sezonu, od listopada do kwietnia
 • Filtry według minimalnej grubości, obszaru, kraju i typu (miejscowość lub ośrodek)
 
-Obszary: Kraje nordyckie, Alpy, Pireneje, Karpaty i Kaukaz.
+Obszary: Kraje nordyckie, Alpy, Pireneje, Karpaty, Kaukaz i kraje bałtyckie.
 
 Dane pochodzą z krajowych służb meteorologicznych i modeli śniegu i są aktualizowane co noc. Aplikacja działa też offline z ostatnimi danymi. 16 języków. Bez reklam, bez konta, bez śledzenia.
 ```
@@ -537,7 +537,7 @@ Mennyi hó szokott lenni? A Snometer több mint 1400 település és síterep h�
 • Az egész szezon görbéje novembertől áprilisig
 • Szűrés minimális hóvastagság, terület, ország és típus (település vagy síterep) szerint
 
-Területek: Északi országok, Alpok, Pireneusok, Kárpátok és Kaukázus.
+Területek: Északi országok, Alpok, Pireneusok, Kárpátok, Kaukázus és a Baltikum.
 
 Az adatok nemzeti meteorológiai szolgálatoktól és hómodellekből származnak, és minden éjjel frissülnek. Az alkalmazás internet nélkül is működik a legutóbbi adatokkal. 16 nyelv. Nincs reklám, nincs fiók, nincs követés.
 ```
