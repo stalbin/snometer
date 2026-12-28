@@ -275,7 +275,7 @@ $("more").onclick=()=>{shown+=40;render()};
 /* ---- välkomstruta: visas första gången och när WV höjs (ny text) ---- */
 const WV="6";
 function welcomeText(){const t=L(),w=t.W;$("w-h").textContent=w.h;$("w-p1").textContent=w.p1;
-  $("w-ar").textContent=F(w.areas||"",{list:new Intl.ListFormat(loc(),{type:"conjunction"}).format(Object.entries(t.G).filter(([k])=>k!=="Baltikum").map(([,v])=>v))});
+  $("w-ar").textContent=F(w.areas||"",{list:new Intl.ListFormat(loc(),{type:"conjunction"}).format(Object.entries(t.G).map(([,v])=>v))});
   $("w-p2").innerHTML=esc(w.p2).replace("{rm}",`<b>${esc(t.readmore)}</b>`);$("w-ai").textContent=w.ai||"";$("w-ai").hidden=!w.ai;$("w-ok").textContent=w.ok;$("info").setAttribute("aria-label",w.info);$("info").title=w.info}
 function showWelcome(){welcomeText();const d=$("welcome");if(d.showModal&&!d.open)d.showModal()}
 $("welcome").addEventListener("close",()=>{try{localStorage.setItem("snodjup-welcome",WV)}catch(e){}});

@@ -30,7 +30,7 @@ def kommuner():
 def wd_no():
     sparql('SELECT ?k ?kLabel ?c ?cLabel ?coord ?nr WHERE { ?k wdt:P31 wd:Q755707; wdt:P2504 ?nr; wdt:P36 ?c. '
            '?c wdt:P625 ?coord. FILTER NOT EXISTS { ?k wdt:P576 ?end } '
-           'SERVICE wikibase:label { bd:serviceParam wikibase:language "nb,nn,en". } }', p("wd.json"))
+           'SERVICE wikibase:label { bd:serviceParam wikibase:language "nb,nn,en,mul". } }', p("wd.json"))
 
 
 def osm():

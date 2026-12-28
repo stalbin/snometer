@@ -42,9 +42,11 @@ class Lang(val code: String, private val o: JsonObject) {
     private val monShort = list("monShort")
     private val dayFmt = list("dayFmt")
     private val longFmt = list("longFmt")
+    private val shortFmt = list("shortFmt")
     fun monLong(m: Int) = monLong.getOrElse(m - 1) { m.toString() }
     fun monShort(m: Int) = monShort.getOrElse(m - 1) { m.toString() }
     fun fmtDay(d: Day) = dayFmt.getOrElse(d.m - 1) { "{d}.{m}." }.replace("{d}", d.d.toString())
+    fun fmtShort(d: Day) = shortFmt.getOrNull(d.m - 1)?.replace("{d}", d.d.toString())?.replace("{y}", d.y.toString()) ?: fmtLong(d)
     fun fmtLong(d: Day) = longFmt.getOrElse(d.m - 1) { "{d}.{m}.{y}" }.replace("{d}", d.d.toString()).replace("{y}", d.y.toString())
 
     /** Heltal med språkets tusentalsavgränsare. */

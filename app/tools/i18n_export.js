@@ -16,6 +16,7 @@ for (const [k, L] of Object.entries(LANGS)) {
   o.monLong = m.map(i => new Intl.DateTimeFormat(loc, { month: "long", ...utc }).format(at(i, 15)));
   o.monShort = m.map(i => new Intl.DateTimeFormat(loc, { month: "short", ...utc }).format(at(i, 15)));
   o.dayFmt = m.map(i => fill(new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", ...utc }).format(at(i))));
+  o.shortFmt = m.map(i => fill(new Intl.DateTimeFormat(loc, { day: "numeric", month: "short", year: "numeric", ...utc }).format(at(i))));
   o.longFmt = m.map(i => fill(new Intl.DateTimeFormat(loc, { ...(L.df || { day: "numeric", month: "long", year: "numeric" }), ...utc }).format(at(i))));
   o.countries = Object.fromEntries(COUNTRIES.map(c => [c, new Intl.DisplayNames([loc], { type: "region" }).of(c) || c]));
   const pr = new Intl.PluralRules(loc);
@@ -23,7 +24,7 @@ for (const [k, L] of Object.entries(LANGS)) {
   const big = new Intl.NumberFormat(loc).format(1234567);
   o.nfSep = big.replace(/[0-9]/g, "").charAt(0);
   o.nf4 = /[^0-9]/.test(new Intl.NumberFormat(loc).format(1414)) ? "1" : "0";
-  o.areasList = new Intl.ListFormat(loc, { type: "conjunction" }).format(Object.entries(L.G).filter(([g]) => g !== "Baltikum").map(([, v]) => v));
+  o.areasList = new Intl.ListFormat(loc, { type: "conjunction" }).format(Object.entries(L.G).map(([, v]) => v));
   delete o.df;
   out.langs[k] = o;
 }

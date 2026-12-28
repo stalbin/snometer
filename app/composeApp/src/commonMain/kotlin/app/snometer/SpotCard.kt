@@ -62,13 +62,15 @@ fun SpotCard(s: Spot, v: Double?, sel: Selection, limit: Int, L: Lang, period: S
                 // stora siffran är alltid dagens snödjup, oavsett valt datum
                 val cur = p.cur
                 val fresh = cur?.state == "fresh"
+                val late = cur?.state == "delayed" && cur?.cm != null
                 Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(start = 12.dp)) {
                     Text(L.s("todayBig"), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, textAlign = TextAlign.End)
                     Row(verticalAlignment = Alignment.Bottom) {
-                        Text(if (fresh) cmText(cur?.cm) else "–", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = pal.ink, lineHeight = 34.sp)
+                        Text(if (fresh || late) cmText(cur?.cm) else "–", fontSize = 34.sp, fontWeight = FontWeight.Bold, color = if (late) pal.muted else pal.ink, lineHeight = 34.sp)
                         Text("cm", fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = pal.muted, modifier = Modifier.padding(start = 2.dp, bottom = 3.dp))
                     }
-                    if (fresh) Text(Day.parse(cur?.date)?.let { L.fmtDay(it) } ?: "", fontSize = 11.sp, color = pal.muted, textAlign = TextAlign.End)
+                    if (fresh || late) Text(Day.parse(cur?.date)?.let { L.fmtDay(it) } ?: "", fontSize = 11.sp,
+                        color = if (late) pal.warn else pal.muted, fontWeight = if (late) FontWeight.SemiBold else null, textAlign = TextAlign.End)
                 }
             }
 
@@ -172,7 +174,7 @@ private fun More(s: Spot, sel: Selection, L: Lang, period: String) {
             Info(L.s("station"), if (s.isNveModel) L.s("nveSt") else s.stationName(L))
             if (!s.isNveModel) Info(L.s("dist"), st?.dist?.takeIf { it > 0 }?.let { "${it.roundToInt()} km" } ?: L.s("same"))
             st?.alt?.let { Info(L.s("alt"), "${it.roundToInt()} m") }
-            Info(L.s("src"), st?.src ?: "")
+            Info(L.s("src"), s.sourceName(L))
             Info(L.s("period"), "$period (${s.seasons.size})")
             Info(L.s("names"), p.q.filter { it.isNotBlank() }.distinct().joinToString(" · "))
         }

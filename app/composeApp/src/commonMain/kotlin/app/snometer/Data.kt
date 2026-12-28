@@ -74,7 +74,20 @@ class Spot(val p: Place) {
             if (xs.size >= need) xs.average() else null
         }
     }
-    val search: String = p.q.joinToString(" ").lowercase()
+    val search: String = fold(p.q.joinToString(" ") + " " + p.n + " " + (p.ns?.values?.joinToString(" ") ?: ""))
+}
+
+private val FOLD: Map<Char, String> = listOf(
+    "àáâãäåāăą" to "a", "æ" to "ae", "çćčĉ" to "c", "ďđ" to "d", "èéêëēěęė" to "e", "ğ" to "g",
+    "ìíîïīı" to "i", "ĺľłļ" to "l", "ñńňņ" to "n", "òóôõöøōő" to "o", "œ" to "oe", "ŕř" to "r",
+    "śšşș" to "s", "ß" to "ss", "ťţț" to "t", "ùúûüūůű" to "u", "ýÿ" to "y", "źžż" to "z", "þ" to "th",
+).flatMap { (cs, to) -> cs.map { it to to } }.toMap()
+
+/** Gemener utan accenter, så att "roldal" hittar Røldal och "zurich" Zürich. */
+fun fold(s: String): String {
+    val sb = StringBuilder(s.length)
+    for (c in s.lowercase()) sb.append(FOLD[c] ?: c.toString())
+    return sb.toString()
 }
 
 fun parseData(text: String): Pair<SnowData, List<Spot>> {

@@ -87,7 +87,7 @@ Hur mycket snö brukar det ligga? Snometer visar snödjupet för över 1 400 ort
 • Kurva över hela säsongen november–april
 • Filtrera på minsta snödjup, område, land och typ (ort eller skidort)
 
-Områden: Norden, Alperna, Pyrenéerna, Karpaterna och Kaukasus.
+Områden: Norden, Alperna, Pyrenéerna, Karpaterna, Kaukasus och Baltikum.
 
 Uppgifterna kommer från nationella väderinstitut och snömodeller och uppdateras varje natt. Appen fungerar även utan nät med senast hämtade data. 16 språk. Ingen reklam, inget konto, ingen spårning.
 ```
@@ -117,7 +117,7 @@ Hvor mye snø pleier det å ligge? Snometer viser snødybden for over 1 400 sted
 • Kurve over hele sesongen november–april
 • Filtrer på minste snødybde, område, land og type (sted eller skisted)
 
-Områder: Norden, Alpene, Pyreneene, Karpatene og Kaukasus.
+Områder: Norden, Alpene, Pyreneene, Karpatene, Kaukasus og Baltikum.
 
 Dataene kommer fra nasjonale værinstitutter og snømodeller og oppdateres hver natt. Appen fungerer også uten nett med sist hentede data. 16 språk. Ingen reklame, ingen konto, ingen sporing.
 ```
@@ -147,7 +147,7 @@ Hvor meget sne plejer der at ligge? Snometer viser snedybden for over 1.400 byer
 • Kurve over hele sæsonen november–april
 • Filtrér på mindste snedybde, område, land og type (by eller skisted)
 
-Områder: Norden, Alperne, Pyrenæerne, Karpaterne og Kaukasus.
+Områder: Norden, Alperne, Pyrenæerne, Karpaterne, Kaukasus og Baltikum.
 
 Data kommer fra nationale vejrinstitutter og snemodeller og opdateres hver nat. Appen virker også uden net med senest hentede data. 16 sprog. Ingen reklamer, ingen konto, ingen sporing.
 ```
@@ -177,7 +177,7 @@ Paljonko lunta yleensä on? Snometer näyttää lumensyvyyden yli 1 400 paikkaku
 • Koko kauden käyrä marraskuusta huhtikuuhun
 • Suodata vähimmäislumen, alueen, maan ja tyypin mukaan (paikkakunta tai hiihtokeskus)
 
-Alueet: Pohjoismaat, Alpit, Pyreneet, Karpaatit ja Kaukasus.
+Alueet: Pohjoismaat, Alpit, Pyreneet, Karpaatit, Kaukasus ja Baltia.
 
 Tiedot tulevat kansallisilta sääpalveluilta ja lumimalleista, ja ne päivittyvät joka yö. Sovellus toimii myös ilman verkkoa viimeksi haetuilla tiedoilla. 16 kieltä. Ei mainoksia, ei tiliä, ei seurantaa.
 ```
@@ -207,7 +207,7 @@ How much snow is there usually? Snometer shows snow depth for more than 1,400 to
 • A curve for the whole season, November–April
 • Filter by minimum depth, region, country and type (town or ski resort)
 
-Regions: Nordic countries, Alps, Pyrenees, Carpathians and Caucasus.
+Regions: Nordic countries, Alps, Pyrenees, Carpathians, Caucasus and the Baltics.
 
 Data comes from national weather services and snow models and is updated every night. The app also works offline with the most recent data. 16 languages. No ads, no account, no tracking.
 ```
@@ -237,7 +237,7 @@ Wie viel Schnee liegt normalerweise? Snometer zeigt die Schneehöhe für über 1
 • Kurve über die ganze Saison November–April
 • Filter nach Mindestschneehöhe, Gebiet, Land und Typ (Ort oder Skigebiet)
 
-Gebiete: Nordische Länder, Alpen, Pyrenäen, Karpaten und Kaukasus.
+Gebiete: Nordische Länder, Alpen, Pyrenäen, Karpaten, Kaukasus und Baltikum.
 
 Die Daten stammen von nationalen Wetterdiensten und Schneemodellen und werden jede Nacht aktualisiert. Die App funktioniert auch offline mit den zuletzt geladenen Daten. 16 Sprachen. Keine Werbung, kein Konto, kein Tracking.
 ```
@@ -267,7 +267,7 @@ Hoeveel sneeuw ligt er meestal? Snometer toont de sneeuwhoogte voor meer dan 1.4
 • Curve over het hele seizoen, november–april
 • Filter op minimale sneeuwhoogte, gebied, land en type (plaats of skigebied)
 
-Gebieden: Noordse landen, Alpen, Pyreneeën, Karpaten en Kaukasus.
+Gebieden: Noordse landen, Alpen, Pyreneeën, Karpaten, Kaukasus en de Baltische staten.
 
 De gegevens komen van nationale weerdiensten en sneeuwmodellen en worden elke nacht bijgewerkt. De app werkt ook offline met de laatst opgehaalde gegevens. 16 talen. Geen reclame, geen account, geen tracking.
 ```

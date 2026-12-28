@@ -12,7 +12,7 @@ How much snow is there usually? Snometer shows snow depth for more than 1,400 to
 • A curve for the whole season, November–April
 • Filter by minimum depth, region, country and type (town or ski resort)
 
-Regions: Nordic countries, Alps, Pyrenees, Carpathians and Caucasus.
+Regions: Nordic countries, Alps, Pyrenees, Carpathians, Caucasus and the Baltics.
 
 Data comes from national weather services and snow models and is updated every night. The app also works offline with the most recent data. 16 languages. No ads, no account, no tracking.
 

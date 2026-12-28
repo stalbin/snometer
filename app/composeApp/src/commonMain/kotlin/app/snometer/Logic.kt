@@ -119,6 +119,9 @@ fun pick(names: Map<String, String>?, fallback: String, cc: String, lang: String
 /** Orter vars värden kommer från NVE:s snömodell seNorge (ingen mätstation). */
 val Spot.isNveModel: Boolean get() = p.st?.src == "NVE (modell)"
 
+/** Källan på valt språk; datafilen har NVE-modellen på svenska. */
+fun Spot.sourceName(L: Lang): String = if (isNveModel) L.s("nveSrc").ifEmpty { p.st?.src ?: "" } else p.st?.src ?: ""
+
 fun Spot.name(lang: Lang) = pick(p.ns, p.n, p.c, lang.code)
 fun Spot.stationName(lang: Lang) = pick(p.st?.names, p.st?.name ?: "", p.c, lang.code)
 
@@ -126,7 +129,7 @@ fun noteText(s: Spot, L: Lang): String {
     val k = s.p.nk ?: return ""
     val v = arrayOf(
         "st" to k.st, "km" to k.km?.roundToInt(), "alt" to k.alt?.roundToInt(), "n" to k.n, "tot" to k.tot,
-        "src" to (s.p.st?.src ?: ""), "country" to (k.cc?.let { L.country(it) } ?: ""), "seaw" to L.pw("sea", k.n ?: 0),
+        "src" to s.sourceName(L), "country" to (k.cc?.let { L.country(it) } ?: ""), "seaw" to L.pw("sea", k.n ?: 0),
     )
     var t = F(L.N(k.k), *v)
     if (k.k == "sk") t += " " + (if (k.low == true) L.N("sk_low") else L.N("sk_high"))
@@ -146,7 +149,7 @@ fun curText(s: Spot, L: Lang): Pair<String, String> {
         }
         "delayed" -> {
             val n = c.age_days ?: 0
-            "delayed" to F(L.s("delayed"), "d" to (Day.parse(c.date)?.let { L.fmtLong(it) } ?: ""), "n" to n,
+            "delayed" to F(L.s(if (s.isNveModel) "delayedModel" else "delayed"), "d" to (Day.parse(c.date)?.let { L.fmtLong(it) } ?: ""), "n" to n,
                 "dayw" to L.pw("day", n), "st" to stn, "cm" to cmText(c.cm))
         }
         else -> "missing" to L.s("missing")
@@ -162,9 +165,11 @@ data class Filter(
     val reliableOnly: Boolean = false,
 )
 
+private val WIKIDATA_ID = Regex("Q\\d+")
+
 /** Orter som klarar filtret, sorterade efter snitt (störst först) och sedan namn. */
 fun filtered(spots: List<Spot>, sel: Selection, f: Filter, L: Lang): List<Pair<Double?, Spot>> {
-    val q = f.query.trim().lowercase()
+    val q = fold(f.query.trim())
     val res = ArrayList<Pair<Double?, Spot>>()
     for (s in spots) {
         val p = s.p
@@ -172,6 +177,7 @@ fun filtered(spots: List<Spot>, sel: Selection, f: Filter, L: Lang): List<Pair<D
         if (f.country.isNotEmpty() && p.c != f.country) continue
         if (f.type.isNotEmpty() && p.t != f.type) continue
         if (f.reliableOnly && !p.r) continue
+        if (WIKIDATA_ID.matches(p.n)) continue          // ort utan namn (bara Wikidata-id)
         if (q.isNotEmpty() && !s.search.contains(q)) continue
         val v = avgIdx(s, sel.ids)
         if (q.isEmpty() && f.limit > 0 && (v == null || v < f.limit)) continue

@@ -93,14 +93,18 @@ fun MainScreen(langs: Langs, code: String, onLang: (String) -> Unit, loaded: Loa
             }
             else -> {
                 item {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        val hits = F(L.s("hits"), "n" to L.nf(results.size), "t" to L.nf(loaded.spots.size))
-                        Text(hits, color = pal.muted, fontSize = 13.sp)
-                        Text(if (filter.query.isNotBlank()) L.s("searchnote") else L.s("sortnote"), color = pal.muted, fontSize = 13.sp,
-                            textAlign = TextAlign.End, modifier = Modifier.weight(1f).padding(start = 12.dp))
+                    // antal på en rad, noten på egen rad under
+                    val searching = filter.query.isNotBlank()
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        val hits = if (searching) F(L.s("hitsQ"), "n" to L.nf(results.size))
+                            else F(L.s("hits"), "n" to L.nf(results.size), "t" to L.nf(loaded.spots.size))
+                        Text(hits, color = pal.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(if (searching) L.s("searchnote") else L.s("sortnote"), color = pal.muted, fontSize = 13.sp)
                     }
                 }
-                if (results.isEmpty()) item { Empty(L.s("none")) }
+                if (results.isEmpty()) item {
+                    Empty(if (filter.query.isNotBlank()) F(L.s("noneQ"), "q" to filter.query.trim()) else L.s("none"))
+                }
                 itemsIndexed(results.take(shown)) { _, (v, s) -> SpotCard(s, v, sel, filter.limit, L, loaded.data.period) }
                 val rest = results.size - shown
                 if (rest > 0) item {
@@ -247,8 +251,10 @@ private fun DateButton(L: Lang, day: Day?, allowClear: Boolean, onPick: (Day?) -
     var open by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         OutlinedButton(onClick = { open = true }, border = BorderStroke(1.dp, pal.line), shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.outlinedButtonColors(containerColor = pal.bg, contentColor = pal.ink), modifier = Modifier.weight(1f)) {
-            Text(day?.let { L.fmtLong(it) } ?: "–", maxLines = 1)
+            colors = ButtonDefaults.outlinedButtonColors(containerColor = pal.bg, contentColor = pal.ink), modifier = Modifier.weight(1f),
+            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)) {
+            // kort format med år ("15 Feb 2027"), så att hela datumet får plats
+            Text(day?.let { L.fmtShort(it) } ?: "–", maxLines = 1, softWrap = false, fontSize = 14.sp)
         }
         if (allowClear && day != null) TextButton(onClick = { onPick(null) }) { Text("×", color = pal.muted, fontSize = 18.sp) }
     }
