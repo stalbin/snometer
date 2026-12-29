@@ -33,6 +33,8 @@ kotlin {
             implementation("androidx.activity:activity-compose:1.10.1")
             implementation("io.ktor:ktor-client-okhttp:3.2.3")
             implementation("com.android.billingclient:billing:8.0.0")
+            // Billing drar via play-services-basement in fragment 1.1.0, som Play flaggar som inaktuell
+            implementation("androidx.fragment:fragment:1.8.9")
         }
         iosMain.dependencies {
             implementation("io.ktor:ktor-client-darwin:3.2.3")
