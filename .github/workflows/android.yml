@@ -73,3 +73,10 @@ jobs:
           name: snometer-apk
           path: app/composeApp/build/outputs/apk/release/*.apk
           if-no-files-found: error
+
+      # R8:s mappningsfil (finns även inuti .aab); behövs bara om Play inte hittar den själv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snometer-mapping
+          path: app/composeApp/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn
