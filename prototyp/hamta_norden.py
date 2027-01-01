@@ -6,7 +6,7 @@ Steg (kör alla, eller ange några):  python3 hamta_norden.py [steg ...] [--om]
   wd_no       norska kommuners centralorter från Wikidata (wd.json), för nve_all.py
   osm         skidorter från OpenStreetMap: ski_osm.json (NO), ski_osm_se.json, ski_osm_fi.json
   fi_kommuner finska kommuner med svenska namn från Wikidata (fi_kommuner.json), för names_fi.py
-  syd         Isaberg och Ulricehamn (ski_se_south.json). Kräver result.json och csv/ från fetch.py och calc.py,
+  syd         Isaberg, Ulricehamn, Vallåsen, Yxbacken, Billingen, Mösseberg, Brunnhem, Alebacken och Hammarbybacken (ski_se_south.json). Kräver result.json och csv/ från fetch.py och calc.py,
               så det steget hoppas över tills de finns.
 Mapparna fmi/, nve/, csv/, nve_ski/ och nve_ski_se/ skapas, eftersom fmi.py, nve*.py, fetch.py, ski.py och ski_se.py skriver sin cache där.
 """
@@ -45,7 +45,11 @@ def fi_kommuner():
 
 
 # Skidorterna söder om Vänern som ändå är med. Namnet i P är det som visas.
-SOUTH = {"Isaberg": (57.4340, 13.6120, "Isaberg"), "Ulricehamn": (57.8210, 13.4098, "Ulricehamn Ski Center")}
+SOUTH = {"Isaberg": (57.4340, 13.6120, "Isaberg"), "Ulricehamn": (57.8210, 13.4098, "Ulricehamn Ski Center"),
+         "Vallåsen": (56.3820, 13.1050, "Vallåsen"), "Yxbacken": (58.6690, 16.1370, "Yxbacken"),
+         "Billingen": (58.4030, 13.8250, "Billingen"), "Mösseberg": (58.1720, 13.5240, "Mösseberg"),
+         "Brunnhem": (58.2870, 13.6740, "Brunnhem"), "Alebacken": (57.9290, 12.0890, "Alebacken"),
+         "Hammarbybacken": (59.3000, 18.1120, "Hammarbybacken")}
 SOUTH_NOTE = {
     "sv": "Snödjupet är naturlig snö uppmätt av SMHI vid {st}, {km} km från anläggningen. Backarna här bygger till stor "
           "del på konstsnö, så det kan gå att åka skidor även när det inte finns någon natursnö. Kolla anläggningens egen backrapport.",
@@ -83,8 +87,12 @@ def syd():
     res = json.load(open(p("result.json")))
     out = {}
     for k, (la, lo, n) in SOUTH.items():
-        sid, s = min(res.items(), key=lambda kv: km(la, lo, kv[1]["lat"], kv[1]["lon"]))
-        t = json.loads(fetch(f"https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8/station/{sid}/period/latest-day/data.json"))["value"]
+        # Närmaste station som har ett aktuellt dygnsvärde (vissa stationer saknar latest-day och ger 404)
+        for sid, s in sorted(res.items(), key=lambda kv: km(la, lo, kv[1]["lat"], kv[1]["lon"])):
+            raw = fetch(f"https://opendata-download-metobs.smhi.se/api/version/1.0/parameter/8/station/{sid}/period/latest-day/data.json", ok404=True)
+            if raw:
+                t = json.loads(raw)["value"]
+                break
         dist = round(km(la, lo, s["lat"], s["lon"]))
         out[k] = dict(name=n, names={"sv": n, "fi": n}, lat=la, lon=lo, source=f"SMHI {s['name']}", station=sid, dist=dist,
                       stationalt=s["h"], mean=round(s["mean"], 1), avg=weekly(sid),

@@ -1,7 +1,7 @@
 # Snometer
 
 Visar **genomsnittligt snödjup per kalenderdag** under de fem senaste hela vintrarna och **dagens snödjup** för orter och skidorter i
-- Norden: Sverige och Finland norr om Vänern, hela Norge, samt undantagen Ulricehamn, Isaberg och Otepää
+- Norden: Sverige och Finland norr om Vänern, hela Norge, samt undantagen Ulricehamn, Isaberg, Vallåsen, Yxbacken (Jursla), Billingen, Mösseberg, Brunnhem, Alebacken, Hammarbybacken och Otepää
 - Alperna och Pyrenéerna
 - Karpaterna (Slovakien märkt osäkert)
 - Kaukasus, med modellvärden (inte Ryssland)
@@ -28,7 +28,7 @@ Indata som tidigare hämtades med engångskommandon har nu egna skript i `protot
 
 | Skript | Steg |
 |---|---|
-| `hamta_norden.py` | `fmi_st`, `kommuner`, `wd_no`, `osm` (NO/SE/FI), `fi_kommuner`, `syd` (Isaberg och Ulricehamn, efter `fetch.py` och `calc.py`) |
+| `hamta_norden.py` | `fmi_st`, `kommuner`, `wd_no`, `osm` (NO/SE/FI), `fi_kommuner`, `syd` (skidorterna söder om Vänern, efter `fetch.py` och `calc.py`) |
 | `hamta_alp.py` | `ch`, `de`, `fr`, `si`, `bz`, `lom`, `tn` |
 | `hamta_karp.py` | `imgw`, `chmi`, `shmu`, `osm`, `fresh` (efter `carp/stations.py` och `carp/resorts.py`) |
 | `hamta_pyr.py` | `mf` (inklusive `mf_stations.json`), `cat`, `osm` |

@@ -1,4 +1,4 @@
-# Dagvärden för Isaberg och Ulricehamn (SMHI-stationer söder om 59,35)
+# Dagvärden för skidorterna söder om 59,35 (SOUTH i hamta_norden.py) (SMHI-stationer söder om 59,35)
 import json,datetime as dt
 from daycalc import day
 d=json.load(open("ski_se_south.json"))
